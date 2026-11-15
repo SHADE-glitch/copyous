@@ -13,13 +13,9 @@
 
 **解决什么** — 完整保留上游功能，同时提升正确性、安全性、性能与资源管理——SQLite 查询参数化、数据库调优、消除启用/禁用泄漏。
 
-<p align="center"><img src="docs/screenshots/overview.png" alt="在指针处弹出的剪贴板面板，包含代码与文本条目" width="600"></p>
+<p align="center"><img src="docs/screenshots/demo.gif" alt="桌面上打开的剪切板面板，搜索框把历史筛到只剩一条" width="800"></p>
 
-<p align="center"><em><b>剪贴板面板</b> —— 文本、代码、链接、图片与颜色的历史记录，就在指针处唤出。</em></p>
-
-<p align="center"><img src="docs/screenshots/demo.gif" alt="快捷键唤出的剪贴板面板在桌面上淡入，并在输入时筛选" width="600"></p>
-
-<p align="center"><em><b>动图内容：</b>按 <kbd>Ctrl</kbd>+<kbd>Space</kbd>，剪贴板面板在指针处弹出、在桌面上淡入；再输入 <code>git</code>，历史立刻收窄到匹配的那一条。<b>展示的功能：</b>快捷键唤出的竖排面板（600 px 宽，未输入时搜索框隐藏），数据全部来自本地剪贴板历史——不用切窗口，也不用开菜单。</em></p>
+<p align="center"><em><b>动图内容：</b>剪切板面板在桌面之上打开，搜索框接受输入，历史随输入收窄到匹配的条目。<b>展示的功能：</b>跨历史的搜索、每张卡片上的内容类型与时间，以及行内的固定、复制、删除按钮。</em></p>
 
 **怎么跑** — 克隆到 `~/.local/share/gnome-shell/extensions/copyous@local`，再 `gnome-extensions enable copyous@local`（Wayland 下需注销重登）。
 
