@@ -17,9 +17,13 @@ A modern clipboard manager for GNOME.
 
 <p align="center"><em><b>The clipboard popup</b> — history for text, code, links, images and colors, opened where the pointer is.</em></p>
 
-<p align="center"><img src="docs/screenshots/demo.gif" alt="The clipboard popup fading in over the desktop after a shortcut, then filtering as you type" width="600"></p>
+<p align="center"><img src="docs/screenshots/demo.gif" alt="The clipboard popup opening over the desktop with a populated history" width="600"></p>
 
-<p align="center"><em><b>In the clip:</b> <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens the clipboard popup at the pointer and the panel fades up over the desktop; typing <code>git</code> then narrows the history to the entry that matches. <b>What it shows:</b> the shortcut-driven popup in the layout this fork ships (vertical, 600 px wide, search hidden until you type) over a local clipboard history — no window to focus, no menu to open.</em></p>
+<p align="center"><em><b>In the clip:</b> a shortcut opens the clipboard popup over the desktop, showing a populated local history; the panel then fades away. <b>What it shows:</b> a local clipboard history in the vertical layout this fork ships, opened at the pointer — no window to focus, no menu to open.</em></p>
+
+<p align="center"><img src="docs/screenshots/demo-search.gif" alt="Typing in the clipboard popup narrows the history as you type" width="600"></p>
+
+<p align="center"><em><b>In the clip:</b> the popup is opened and a search term is typed; the history narrows to the matching entry as you type, then clears back to the full list. <b>What it shows:</b> search across the whole history — the search bar stays hidden until you type, and filtering follows every keystroke without leaving the keyboard.</em></p>
 
 **How to run** — Clone into `~/.local/share/gnome-shell/extensions/copyous@local`, then `gnome-extensions enable copyous@local` (log out and back in on Wayland).
 

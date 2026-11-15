@@ -17,9 +17,13 @@
 
 <p align="center"><em><b>剪贴板面板</b> —— 文本、代码、链接、图片与颜色的历史记录，就在指针处唤出。</em></p>
 
-<p align="center"><img src="docs/screenshots/demo.gif" alt="快捷键唤出的剪贴板面板在桌面上淡入，并在输入时筛选" width="600"></p>
+<p align="center"><img src="docs/screenshots/demo.gif" alt="在桌面上唤出的剪贴板面板，展示一份有内容的本地历史" width="600"></p>
 
-<p align="center"><em><b>动图内容：</b>按 <kbd>Ctrl</kbd>+<kbd>Space</kbd>，剪贴板面板在指针处弹出、在桌面上淡入；再输入 <code>git</code>，历史立刻收窄到匹配的那一条。<b>展示的功能：</b>快捷键唤出的竖排面板（600 px 宽，未输入时搜索框隐藏），数据全部来自本地剪贴板历史——不用切窗口，也不用开菜单。</em></p>
+<p align="center"><em><b>动图内容：</b>快捷键在桌面上唤出剪贴板面板，里面是一份有内容的本地历史；随后面板淡出。<b>展示的功能：</b>本 fork 出厂的竖排布局与本地剪贴板历史，在指针处弹出——不用切窗口，也不用开菜单。</em></p>
+
+<p align="center"><img src="docs/screenshots/demo-search.gif" alt="在剪贴板面板里输入时，历史随输入收窄" width="600"></p>
+
+<p align="center"><em><b>动图内容：</b>唤出面板后输入一个搜索词，历史随输入实时收窄到匹配条目，清空搜索后又恢复完整列表。<b>展示的功能：</b>跨历史搜索——未输入时搜索框隐藏，每一次按键都跟着过滤，全程不离开键盘。</em></p>
 
 **怎么跑** — 克隆到 `~/.local/share/gnome-shell/extensions/copyous@local`，再 `gnome-extensions enable copyous@local`（Wayland 下需注销重登）。
 
