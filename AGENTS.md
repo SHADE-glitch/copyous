@@ -292,6 +292,33 @@ that must not be broken, not the measurements.
   `migrateSettings()` folds it into `swap-copy-shortcut` and resets it.
 - **Keep the pure modules free of `gi://` / `resource://` imports.** `lib/common/color.js`, `lib/common/glob.js`, `lib/common/settings.js` and `lib/misc/actor.js` are the only four modules Node can load; adding a platform import to any of them silently kills `npm test`.
 
+## Upstream policy — radar, never merge
+
+This fork is frozen at upstream **2.0.1** (baseline snapshot `335fff2`) and is **not** a tracking
+branch. The policy is **read upstream, never merge it**: keep the frozen baseline, and use upstream
+as an early-warning system for shell-private-API and Gda/Clutter behaviour changes.
+
+- **Never** `git merge`, `git rebase`, `git cherry-pick` or `git pull` from `upstream`. The `origin`
+  history carries this fork's own baseline snapshot, the viewport windowing rework and the evidence
+  chain; a three-way merge moves that baseline without re-proving any of it.
+- **Run the radar quarterly and before every GNOME major upgrade** (the `upstream` remote exists for
+  exactly this — it is not a merge source):
+  ```sh
+  git fetch --unshallow upstream
+  git log --oneline upstream/main --since=2026-09-22
+  git diff --stat HEAD upstream/main -- extension.js prefs.js lib schemas metadata.json
+  ```
+- **Take by hand, one hunk at a time:** a compatibility fix for a shell-private API or a Gda/Clutter
+  behaviour this fork also depends on, or an upstream fix for a bug reproduced on this machine.
+  Each one is re-proven at L0 (and at L1 when it touches the dialog, scrolling or the database) and
+  earns a `D-###` entry.
+- **Do not take:** upstream features, refactors and scaffolding (`AGENTS.md`, `docs/`, `test/`,
+  `.github/`), anything that would change the UUID or the settings schema id, and anything this fork
+  has already carried further than upstream did (the entry-list source of truth, `_enableGeneration`,
+  the parameterized SQL).
+- **Record** each pass (date, upstream head, what was screened out and why) in
+  `docs/reports/STATE.md`; only a change actually taken gets a `CHANGELOG.md` entry.
+
 ## Tests
 - **Run `npm test`** (`node --test test/*.test.js`) after editing a pure module. No gjs, no dependencies, no build step.
 - `npm run test:coverage` — the same pure suites under Node's built-in coverage (`--experimental-test-coverage`). The report also lists the test files; read the `lib/` and `scripts/*.mjs` rows for the product modules. A **reading, not a gate** (no threshold); the shell-bound `lib/{database,preferences,ui}` and `extension.js` never appear.

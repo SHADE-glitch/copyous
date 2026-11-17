@@ -738,3 +738,30 @@ Cost      The box remains St's `:focus` projection of key focus, so it is still 
           field owns focus -- typing must not have focus stolen. The theme .gresource has no in-tree
           source, so no visual change was possible and none was made.
 Commit    9f135b3, 034dee1
+
+### D-082 · 2026-11-17 · fix
+
+Symptom   A copied text of a few hundred KB went into the notification body verbatim. The shell
+          lays that body out as a label on the main loop, so the tray froze while it was measured.
+Change    previewText() cuts the body to six lines / 600 characters before it reaches
+          MessageTray.Notification, in textNotification() and in the Text and Code cases of
+          notification(). Image and File bodies are deliberately untouched: one is a file URI that
+          is decoded and the other a path, so truncating either breaks the preview instead of
+          shortening it. Taken by hand from upstream 2.1.x (5b0a892).
+Evidence  L0 `npm test` 121/121 and `npm run check:log` PASS. No runtime proof: this module
+          imports gi://, so Node cannot load it, and the freeze itself needs a real large copy.
+Cost      A long entry's notification no longer shows its tail. The full text is still in the
+          dialog, and the cut is a constant rather than a setting.
+Commit    a108992
+
+### D-083 · 2026-11-17 · perf
+
+Symptom   updateHeader() emitted notify('header-visible') unconditionally and the dialog restyles
+          every item on that signal, so each update re-laid out the entire list.
+Change    The notification is emitted only when the computed visibility actually changes. This
+          fork's `||` is kept as it is -- the header shows once and is not taken back, which is a
+          deliberate local divergence and not part of the fix.
+Evidence  L0 `npm test` 121/121 and `npm run check:log` PASS. The saving is structural: the
+          module imports gi://, so no number was measured for it.
+Cost      None on the path this fork takes; the signal still fires on the first show.
+Commit    0955a22
