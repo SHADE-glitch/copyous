@@ -407,6 +407,10 @@ as an early-warning system for shell-private-API and Gda/Clutter behaviour chang
 - `new Color(space, c1, c2, c3)` with no alpha argument leaves `alpha = NaN` (`Math.clamp(undefined, 0, 1)`), so `toString()` emits `rgb(10 20 30 / NaN)`. No current caller omits alpha, so this is latent rather than live — but any new caller must pass one.
 
 ## Docs & commits
+- **Finishing a task includes its commit and its push.** The owner has given a standing decision for
+  both: code commit first, docs commit second, then push to `origin` over SSH, and a task stops only
+  when `git status` is clean and `git ls-remote` shows the new head. No rebase, no history rewrite,
+  and no upstream merge without a decision for that exact action.
 - The Chinese README is the **authoritative divergence list**; the English one deliberately points at it instead of duplicating it. Do not "fix" that asymmetry.
 - **Do not touch the `Credits & Attribution` / `Changes vs upstream (2.0.1)` sections** unless the change actually affects attribution or the upstream diff.
 - Commit code first, docs in a separate commit. Commit messages are **English throughout** — an English subject with an English conventional-commit prefix (`fix:` / `perf:` / `test:` / `docs:` / `chore:`).
