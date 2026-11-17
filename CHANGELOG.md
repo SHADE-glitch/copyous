@@ -763,5 +763,26 @@ Change    The notification is emitted only when the computed visibility actually
           deliberate local divergence and not part of the fix.
 Evidence  L0 `npm test` 121/121 and `npm run check:log` PASS. The saving is structural: the
           module imports gi://, so no number was measured for it.
-Cost      None on the path this fork takes; the signal still fires on the first show.
+Cost      Withdrawn by D-084: probe 04 measured the scroll extent moving with the gate in place
+          (27/28 against 28/28 on the same harness, same fixture, pre-change tree), so this entry
+          stands as what was believed at its commit and the gate is gone again.
 Commit    0955a22
+
+### D-084 · 2026-11-17 · revert
+
+Symptom   D-083 was taken from upstream 2.1.x, where _headerVisible starts false and follows
+          `show`. Here it starts true behind `||`, so the first updateHeader() computed "no
+          change", the dialog class applied by the `notify::header-visible` handler was never
+          set, and the list's scroll extent came out different from the same probe on the
+          pre-change tree.
+Change    Withdrew D-083: the unconditional notify is back, byte-identical to a108992. D-082 (the
+          notification truncation) stays. Taking the upstream half without its semantic half
+          (`_headerVisible = show`, i.e. a header that can hide again) is a UX decision nobody has
+          taken, and a perf gate is not worth a green structural invariant.
+Evidence  `./test/headless/run.sh live 04`: FAIL 27/28 with the gate, PASS 28/28 with the file
+          restored to a108992; the first-emit variant (`_headerAnnounced`) fails the same check, so
+          the gate itself is the cause, not a missing first notification. L0 `npm test` 121/121
+          after the revert.
+Cost      The redundant restyle D-083 removed is back. The correct way to take it is to adopt
+          upstream's header semantics first and re-run probe 04 with the gate on top.
+Commit    5e87d5f
