@@ -48,4 +48,16 @@ Not repeated here; pointers:
   Three more instrument-side items are done: (c) the timeout snapshot (D-055 / `3bbc8ae`), (a) phase budgets (D-057), and the
   `CO_SKIP_PHASES` knob used for bisection with its guard (D-059). Not observed in a real session (vertical + fixed row height), but 06 measures exactly scrolling,
   and horizontal is the default layout of a fresh install, so it cannot be recorded as "zero on the product surface".
+## Closed 2026-11-17: the `header-visible` gate is not taken
+
+D-084 withdrew the "notify only on change" gate, and **that is the decision, not an open bug**. The
+upstream shape assumes `_headerVisible` starts `false` and follows `show`; this fork starts it
+`true` behind `||`, i.e. the header shows once and is not taken back. Taking the gate therefore
+needs the semantic change first, and that is a visible change in the dialog's daily use, not a
+performance fix.
+
+**Reversal condition**: the owner decides the header should collapse again when the search bar
+auto-hides. Then set `_headerVisible = show` in `updateHeader()`, put the gate back on top, and
+require probe 04 at **28/28** -- the gate without the semantic change reads 27/28, measured.
+
 - Hard rules for agents (no rebase / no changing the uuid / no introducing a build chain / commit conventions) → [AGENTS.md](../../AGENTS.md)

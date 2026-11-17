@@ -330,9 +330,10 @@ npm test
 基线快照是 `335fff2`（上游 2.0.1 + 接手时已有的 fork 状态）。本地提交数**有意不写死**——
 `git rev-list --count 335fff2..HEAD` 才是权威，硬编码的数字总会过时。
 
-> 提示：本仓库**没有**设置上游 remote，`origin` 指向分支自己的仓库。
-> 若要与上游对比，请单独 `git remote add upstream https://github.com/boerdereinar/copyous.git`
-> 后 `git fetch upstream`，再用 `git diff upstream/main...HEAD` 查看分歧面。
+> 提示：本仓库**已**配置上游 remote —— `upstream` 指向上游作者的项目，`origin` 指向分支自己的仓库。
+> 与上游对比：`git fetch upstream` 后用 `git diff upstream/main...HEAD` 看完整分歧面，
+> 加 `-- '*.js'` 或具体路径则只看核心代码。**读而不并**：不 merge、不 rebase、不 cherry-pick 上游，
+> 只手工挑拣兼容性修复，规则见 [AGENTS.md](AGENTS.md) 的 `Upstream policy` 一节。
 
 ### 基线快照 `335fff2` 已包含的 fork 改动
 
